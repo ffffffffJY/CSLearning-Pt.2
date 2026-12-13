@@ -1,8 +1,6 @@
 package main;
 
-import java.util.Collection;
-import java.util.TreeMap;
-import java.util.Map;
+import java.util.*;
 
 import static main.TimeSeries.MAX_YEAR;
 import static main.TimeSeries.MIN_YEAR;
@@ -135,4 +133,24 @@ public class NGramMap {
         return add.dividedBy(totalCountHistory());
     }
 
+    /**
+     * Returns the summed total number of WORD in the given year range. If WORD does not
+     * exist in this time frame, the count should be 0.
+     */
+    public double summedCountHistory(String word, int startYear, int endYear) {
+        double sum = 0.0;
+        TimeSeries wordHistory = countHistory(word, startYear, endYear);
+        List<Double> history = wordHistory.data();
+        for (double d : history) {
+            sum = sum + d;
+        }
+        return sum;
+    }
+
+    /**
+     * Sort the list of words by summedCountHistory value, from high to low.
+     */
+    public void sortByCount(List<String> words, int start, int end) {
+        words.sort((a, b) -> (int) (summedCountHistory(b, start, end) - summedCountHistory(a, start, end)));
+    }
 }

@@ -4,22 +4,22 @@ $(function() {
 
     var host;
 
-    //console.log(document.location.hostname);
+    console.log(document.location.hostname);
     /* Set server URIs */
-    /*if (document.location.hostname !== 'localhost') {
+    if (document.location.hostname !== 'localhost') {
         host = 'http://' + document.location.host;
     } else {
         host = 'http://localhost:4567';
     }
 
-    console.log(host);*/
+    console.log(host);
 
     host = 'http://localhost:4567';
     const history_server = host + '/history';
     const historytext_server = host + '/historytext';
     const hyponyms_server = host + '/hyponyms';
     const hypohist_server = host + '/hypohist';
-//    const hypohisttext_server = host + '/hypohisttext';
+    const hypohisttext_server = host + '/hypohisttext';
 
     var ngordnetQueryType = "HYPONYMS";
     function get_params() {
@@ -36,7 +36,7 @@ $(function() {
     $('#historytext').click(historyTextButton);
     $('#hyponyms').click(hyponymsButton);
     $('#hypohist').click(hypohistButton);
-//    $('#hypohisttext').click(hypohistTextButton);
+    $('#hypohisttext').click(hypohistTextButton);
 
     function historyButton() {
         $("#textresult").hide();
@@ -140,5 +140,29 @@ $(function() {
         });
     }
 
+    function hypohistTextButton() {
+        console.log("hypohist text call");
+        $("#plot").hide();
+        $("#textresult").show();
 
+//        ngordnetQueryType = "HYPOHIST";
+        var params = get_params();
+        console.log(params);
+        $.get({
+            async: false,
+            url: hypohisttext_server,
+            data: params,
+            success: function(data) {
+                console.log(data)
+
+                textresult.value = data;
+
+            },
+            error: function(data) {
+                console.log("error")
+                console.log(data);
+            },
+            dataType: 'json'
+        });
+    }
 });

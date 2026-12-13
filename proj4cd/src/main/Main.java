@@ -33,7 +33,13 @@ public class Main {
         NgordnetServer hns = new NgordnetServer();
 
         // TODO: modify HyponymsHandler
-        // hns.register("hyponyms", new HyponymsHandler());
+        NGramMap ngm = new NGramMap(WORD_HISTORY_SIZE14377_FILE, YEAR_HISTORY_FILE);
+        WordNet wn = new WordNet(SYNSETS_SIZE16_FILE, HYPONYMS_SIZE16_FILE);
+
+        hns.register("hyponyms", new HyponymsHandler(wn, ngm));
+        hns.register("hypohisttext", new HypohistTextHandler(wn, ngm));
+        hns.register("historytext", new HistoryTextHandler(ngm));
+//        hns.register("history", new HistoryHandler(ngm));
         // Register all handlers before calling startUp.
         hns.startUp();
 
